@@ -1,7 +1,1 @@
-{
-  "name": "mego-suite",
-  "compatibility_date": "2026-12-01",
-  "assets": {
-    "directory": "."
-  }
-}
+{"assets":{"binding":"ASSETS","directory":"."},"compatibility_date":"2026-12-01","main":"worker.js","name":"mego-suite"}
