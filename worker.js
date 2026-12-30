@@ -2,8 +2,8 @@
 // Drive behind the scenes, so visitors download from the site itself
 // (no Drive warning page, no email, no GitHub) without R2.
 // Update VERSION and DRIVE_ID together with index.html on every release.
-const VERSION = "2.9.34";
-const DRIVE_ID = "1jt1Dl9AK8tEDYAZn9D1sC-uiHP8Zv8_J";
+const VERSION = "2.9.36";
+const DRIVE_ID = "1otsWgP8CJvcuP6nyWj-KpxUSVijzAlWn";
 const FILENAME = `MegoSuite-Setup-${VERSION}.exe`;
 const DRIVE_URL =
   `https://drive.usercontent.google.com/download?id=${DRIVE_ID}` +
