@@ -1,1 +1,1 @@
-{"assets":{"binding":"ASSETS","directory":"."},"compatibility_date":"2026-12-01","main":"worker.js","name":"mego-suite"}
+{"assets":{"binding":"ASSETS","directory":"."},"compatibility_date":"2026-12-01","main":"worker.js","name":"mego-suite","services":[{"binding":"LICENSES","service":"mego-licenses"}]}

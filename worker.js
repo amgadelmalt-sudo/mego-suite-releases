@@ -20,7 +20,7 @@ function isFreshDownload(request) {
   return !range || /^bytes=0-/.test(range.trim());
 }
 
-async function handleDownload(request, ctx) {
+async function handleDownload(request, env, ctx) {
   const upstreamHeaders = new Headers();
   const range = request.headers.get("range");
   if (range) upstreamHeaders.set("range", range);
@@ -48,9 +48,12 @@ async function handleDownload(request, ctx) {
   }
 
   if (isFreshDownload(request)) {
-    ctx.waitUntil(
-      fetch(COUNTER_URL, { method: "POST" }).catch(() => {})
-    );
+    // Service binding: a plain fetch to another workers.dev subdomain
+    // on the same account does not reach it, so the counter never moved.
+    const bump = env.LICENSES
+      ? env.LICENSES.fetch(COUNTER_URL, { method: "POST" })
+      : fetch(COUNTER_URL, { method: "POST" });
+    ctx.waitUntil(bump.catch(() => {}));
   }
 
   const headers = new Headers({
@@ -83,7 +86,7 @@ export default {
           headers: { allow: "GET, HEAD" },
         });
       }
-      return handleDownload(request, ctx);
+      return handleDownload(request, env, ctx);
     }
     return env.ASSETS.fetch(request);
   },
