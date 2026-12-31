@@ -2,9 +2,9 @@
 // Drive behind the scenes, so visitors download from the site itself
 // (no Drive warning page, no email, no GitHub) without R2.
 // Update VERSION and DRIVE_ID together with index.html on every release.
-// Published 2.9.49 after Amgad's full-flash PASS test and approval.
-const VERSION = "2.9.49";
-const DRIVE_ID = "17nKkRS1Obsq_MibR4OZk5ovHq1AFQfiE";
+// Published 2.9.53 after Amgad tested it licensed and approved publishing.
+const VERSION = "2.9.53";
+const DRIVE_ID = "1a0kDm2pIXiVoT8EN6KqxsgK33yREx9Gt";
 const FILENAME = `MegoSuite-Setup-${VERSION}.exe`;
 const DRIVE_URL =
   `https://drive.usercontent.google.com/download?id=${DRIVE_ID}` +
@@ -50,9 +50,22 @@ async function handleDownload(request, env, ctx) {
   if (isFreshDownload(request)) {
     // Service binding: a plain fetch to another workers.dev subdomain
     // on the same account does not reach it, so the counter never moved.
-    const bump = env.LICENSES
-      ? env.LICENSES.fetch(COUNTER_URL, { method: "POST" })
-      : fetch(COUNTER_URL, { method: "POST" });
+    // Send only a SHA-256 hash of IP + browser for approximate unique
+    // downloaders in Amgad's admin page; never send the raw IP.
+    const ip = request.headers.get("cf-connecting-ip") || "";
+    const ua = request.headers.get("user-agent") || "";
+    const bump = (async () => {
+      const headers = {};
+      if (ip) {
+        const buf = await crypto.subtle.digest(
+          "SHA-256", new TextEncoder().encode("mego-download:" + ip + "|" + ua));
+        headers["x-download-visitor"] =
+          [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, "0")).join("");
+      }
+      return env.LICENSES
+        ? env.LICENSES.fetch(COUNTER_URL, { method: "POST", headers })
+        : fetch(COUNTER_URL, { method: "POST", headers });
+    })();
     ctx.waitUntil(bump.catch(() => {}));
   }
 
