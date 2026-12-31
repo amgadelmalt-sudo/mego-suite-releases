@@ -14,8 +14,10 @@ h1{font-size:clamp(40px,8vw,72px);line-height:1.15;margin:18px 0 4px;letter-spac
 .sub{font-size:clamp(20px,4vw,30px);font-weight:800;color:#FFBD4A}
 .hero p{max-width:680px;margin:16px auto;color:#B9CFE2;font-size:17px}
 .cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:26px}
-.btn{text-decoration:none;border-radius:999px;padding:15px 34px;font-weight:800;font-size:17px}
-.main{background:linear-gradient(145deg,#21BAFF,#087BD0);color:#04121F}.alt{border:1px solid #FFBD4A;color:#FFBD4A}
+.btn{text-decoration:none;border-radius:999px;padding:15px 34px;font-weight:800;font-size:17px;position:relative;overflow:hidden}.btn .dlbar{position:absolute;inset:0;width:0;background:rgba(4,18,31,.28);transition:width .2s}.btn .dllabel{position:relative;z-index:1}.btn.downloading{pointer-events:none;min-width:280px}
+.main{background:linear-gradient(145deg,#21BAFF,#087BD0);color:#04121F}.alt{border:1px solid #FFBD4A;color:#FFBD4A}.wa{background:linear-gradient(145deg,#25D366,#128C4B);color:#04170C}
+.dlcount{display:flex;justify-content:center;margin:14px 0 0}.dlcount span{display:inline-block;border:1px solid #1D6B4A;background:rgba(99,233,160,.09);color:#BFF3D2;border-radius:999px;padding:6px 18px;font-weight:800;font-size:15px}.dlcount b{color:#63E9A0}
+.faq details{background:#0A1E33;border:1px solid #164E79;border-radius:14px;padding:14px 18px;margin-bottom:10px}.faq summary{cursor:pointer;font-weight:800;color:#EAF5FF}.faq p{color:#B9CFE2;font-size:15px;margin-top:8px}
 .portable{display:inline-block;margin-top:16px;color:#62CAFF}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin:26px 0}
 .stat{background:#0A1E33;border:1px solid #164E79;border-radius:16px;padding:18px;text-align:center}.stat b{display:block;font-size:30px;color:#21BAFF}.stat span{color:#91ABC2}
@@ -32,12 +34,12 @@ footer{text-align:center;color:#91ABC2;border-top:1px solid #164E79;margin-top:5
 </style></head><body><div class="wrap">
 <nav><div class="brand"><div class="logo">MS</div>Mego Suite</div><div class="lang">English</div></nav>
 <header class="hero">
-<div class="pill">● الإصدار 2.9.40 متاح الآن</div>
+<div class="pill">● الإصدار 2.9.49 متاح الآن</div>
 <h1>MEGO <span>SUITE</span></h1><div class="sub">منصة صيانة الموبايلات</div>
 <p>برنامج ويندوز لفنيين ومحلات الصيانة: تشخيص وكشف أعطال، معلومات جهاز كاملة، خدمات كل الماركات، تفليش سامسونج بمحرك خاص، وتعريفات USB مضمنة — بواجهة عربي وإنجليزي.</p>
-<div class="cta"><a class="btn main" href="/download">تحميل البرنامج</a><a class="btn alt" href="#activation">التفعيل والاشتراك</a><a class="btn alt" href="#guide">دليل الاستخدام</a></div>
+<div class="cta"><a class="btn main" id="downloadBtn" href="/download" download><span class="dlbar" aria-hidden="true"></span><span class="dllabel">تحميل البرنامج</span></a><a class="btn wa" href="https://wa.me/201225025058?text=%D8%A3%D9%87%D9%84%D9%8B%D8%A7%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D9%81%D8%B9%D9%91%D9%84%20Mego%20Suite" target="_blank" rel="noopener">تفعيل واتساب</a><a class="btn alt" href="#activation">التفعيل والاشتراك</a><a class="btn alt" href="#guide">دليل الاستخدام</a></div>
 </header>
-<p id="dlcount" style="text-align:center;color:#91ABC2;font-size:13px;margin:10px 0 0"></p>
+<p class="dlcount" id="dlcount" aria-live="polite"></p>
 <div class="stats">
 <div class="stat"><b>BL/AP/CP/CSC</b><span>تفليش سامسونج كامل</span></div>
 <div class="stat"><b>13</b><span>اختبار هاردوير</span></div>
@@ -45,8 +47,8 @@ footer{text-align:center;color:#91ABC2;border-top:1px solid #164E79;margin-top:5
 <div class="stat"><b>عربي / EN</b><span>واجهة بلغتين</span></div>
 </div>
 <section><h2>مزايا <span>البرنامج</span></h2><div class="grid">
-<div class="card"><h3>⚡ تفليش سامسونج بمحرك خاص</h3><p>قراءة معلومات Download وPIT، خانات PIT وBL/AP/CP/CSC، اختيار الأجزاء الداخلية، بوابات أمان قبل الكتابة، وإعادة تشغيل تلقائية بعد التفليش.</p></div>
-<div class="card"><h3>📱 معلومات الجهاز</h3><p>كل بيانات الجهاز في شاشة واحدة: موديل وإصدارات وبطارية وتخزين ورام وحالة FRP/KG قراءة فقط.</p></div>
+<div class="card"><h3>⚡ تفليش سامسونج بمحرك خاص</h3><p>قراءة معلومات Download وPIT، خانات PIT وBL/AP/CP/CSC، اختيار الأجزاء الداخلية، بوابات أمان قبل الكتابة، سجل مختصر ملوّن وشريط تقدم بالنسبة، وخروج الجهاز من Download بعد التفليش الناجح.</p></div>
+<div class="card"><h3>📱 معلومات الجهاز</h3><p>قرايات MTP وAT وADB وDownload بالإنجليزية في شاشة واحدة: موديل وCSC وإصدارات AP/BL/CP/CSC والبت والباتش وأندرويد والتخزين، وحالة FRP/KG قراءة فقط.</p></div>
 <div class="card"><h3>🩺 فحص الجهاز</h3><p>درجة صحة وكروت حالة للبطارية والحرارة والتخزين والحساسات، و13 اختبار هاردوير بسجل فحص.</p></div>
 <div class="card"><h3>🔌 تعريفات USB</h3><p>حزمة تعريفات محدثة لكل الماركات في فولدر واحد وزرار واحد، مع قائمة اللي اتثبت واللي فشل وسببه.</p></div>
 <div class="card"><h3>⇄ نقل البيانات</h3><p>صور وفيديو وواتساب ومستندات وجهات اتصال VCF، بعدد كل صنف قبل النقل وتقدم أثناءه.</p></div>
@@ -54,17 +56,16 @@ footer{text-align:center;color:#91ABC2;border-top:1px solid #164E79;margin-top:5
 <div class="card"><h3>🧰 شغل المحل</h3><p>شغلانات العملاء بحالات واضحة: الجهاز في الصيانة، الجهاز خلص، الجهاز اتسلم، الجهاز اترفض، مع تقرير واتساب.</p></div>
 <div class="card"><h3>🔑 قراءة باسورد</h3><p>حوّل الباسورد بين العربي والإنجليزي رايح جاي لما العميل يكون كاتبه والكيبورد على لغة تانية.</p></div>
 </div></section>
-<section><h2>إيه الجديد في <span>2.9.40</span></h2><div class="req"><ul>
-<li>سجل تفليش مختصر وملون: سطر واحد لكل ملف ونتيجة واضحة في الآخر.</li>
-<li>تحسينات عامة في صفحات البرنامج وحماية التفعيل من إرجاع ساعة الجهاز.</li>
-<li>خانة ملف PIT في صفحة التفليش مع تحذير إعادة التقسيم.</li>
-<li>أداة «قراءة باسورد» لتحويل الكيبورد عربي/إنجليزي في الاتجاهين.</li>
-<li>إصلاح فك ضغط LZ4 في ملفات AP، وخانات تفليش أصغر ومتناسقة.</li>
-<li>قفل ترخيص صارم وتنبيه قبل انتهاء الاشتراك بـ3 أيام، وتجريبية يومين.</li>
-<li>حزمة تعريفات محدثة ومنضفة، وحجم مثبت أصغر.</li>
+<section><h2>إيه الجديد في <span>2.9.49</span></h2><div class="req"><ul>
+<li>قرايات أغنى وأوضح: MTP وAT وADB للجهاز الشغال، وDownload وPIT لسامسونج في وضع التفليش، وكلها بالإنجليزية وبسطر واحد لغير المتاح.</li>
+<li>صفحة تفليش بشكل جديد وألوان أهدى: خانات تحت بعض بالترتيب، سجل واحد كبير للقراية والتفليش، خطة وبوابات أمان مختصرة، وشريط تقدم بالنسبة واسم الملف والوقت.</li>
+<li>تفليش كامل BL/AP/CP/CSC اتجرب على جهاز حقيقي وعدى PASS، والجهاز خرج من Download بعد التفليش.</li>
+<li>صفحة معلومات جهاز أنضف: الأسماء قصاد القيم، وحالة FRP/KG قراءة فقط قرب الأعلى، من غير صفوف فاضية.</li>
+<li>ترخيص أونلاين أأمن: انقطاع الإنترنت المؤقت مش بيمسح التفعيل، والتجربة يومين، وتنبيه قبل انتهاء الاشتراك بـ3 أيام.</li>
+<li>أداة «قراءة باسورد» لتحويل الكيبورد عربي/إنجليزي في الاتجاهين، وحزمة تعريفات محدثة ومنضفة.</li>
 </ul></div></section>
 <section><h2>من جوه <span>البرنامج</span></h2><div class="grid">
-<figure class="shot">
+<figure class="shot" data-screenshot-slot="screenshot-flashing.png">
 <svg viewBox="0 0 360 224" role="img" aria-label="رسم توضيحي لصفحة التفليش">
 <rect width="360" height="224" fill="#071A31"/><rect width="360" height="30" fill="#0A2440"/>
 <circle cx="18" cy="15" r="5" fill="#FF6B6B"/><circle cx="36" cy="15" r="5" fill="#FFBD4A"/><circle cx="54" cy="15" r="5" fill="#63E9A0"/>
@@ -81,9 +82,10 @@ footer{text-align:center;color:#91ABC2;border-top:1px solid #164E79;margin-top:5
 <rect x="14" y="194" width="150" height="18" rx="9" fill="#FF8A2A"/><text x="89" y="207" fill="#04121F" font-size="11" font-weight="800" text-anchor="middle">بدء التفليش</text>
 <rect x="176" y="199" width="170" height="8" rx="4" fill="#123A5C"/><rect x="176" y="199" width="102" height="8" rx="4" fill="#21BAFF"/>
 </svg>
+<!-- REAL SCREENSHOT SLOT: replace the SVG above with <img src="screenshot-flashing.png" alt="صفحة التفليش"> and remove the illustrative caption only after Amgad sends the real screenshot. -->
 <figcaption><span class="cap">صفحة التفليش</span>صورة توضيحية — هتتبدل بلقطة حقيقية</figcaption>
 </figure>
-<figure class="shot">
+<figure class="shot" data-screenshot-slot="screenshot-device-info.png">
 <svg viewBox="0 0 360 224" role="img" aria-label="رسم توضيحي لصفحة معلومات الجهاز">
 <rect width="360" height="224" fill="#071A31"/><rect width="360" height="30" fill="#0A2440"/>
 <circle cx="18" cy="15" r="5" fill="#FF6B6B"/><circle cx="36" cy="15" r="5" fill="#FFBD4A"/><circle cx="54" cy="15" r="5" fill="#63E9A0"/>
@@ -104,9 +106,10 @@ footer{text-align:center;color:#91ABC2;border-top:1px solid #164E79;margin-top:5
 <rect x="14" y="188" width="110" height="20" rx="10" fill="#21BAFF"/><text x="69" y="202" fill="#04121F" font-size="11" font-weight="800" text-anchor="middle">قراءة الجهاز</text>
 <rect x="136" y="188" width="110" height="20" rx="10" fill="none" stroke="#FFBD4A"/><text x="191" y="202" fill="#FFBD4A" font-size="11" font-weight="700" text-anchor="middle">نسخ التقرير</text>
 </svg>
+<!-- REAL SCREENSHOT SLOT: replace the SVG above with <img src="screenshot-device-info.png" alt="معلومات الجهاز"> and remove the illustrative caption only after Amgad sends the real screenshot. -->
 <figcaption><span class="cap">معلومات الجهاز</span>صورة توضيحية — هتتبدل بلقطة حقيقية</figcaption>
 </figure>
-<figure class="shot">
+<figure class="shot" data-screenshot-slot="screenshot-device-check.png">
 <svg viewBox="0 0 360 224" role="img" aria-label="رسم توضيحي لصفحة فحص الجهاز">
 <rect width="360" height="224" fill="#071A31"/><rect width="360" height="30" fill="#0A2440"/>
 <circle cx="18" cy="15" r="5" fill="#FF6B6B"/><circle cx="36" cy="15" r="5" fill="#FFBD4A"/><circle cx="54" cy="15" r="5" fill="#63E9A0"/>
@@ -125,12 +128,13 @@ footer{text-align:center;color:#91ABC2;border-top:1px solid #164E79;margin-top:5
 <g fill="#123A5C"><rect x="26" y="180" width="180" height="7" rx="3.5"/><rect x="26" y="193" width="240" height="7" rx="3.5"/></g>
 <text x="334" y="190" fill="#91ABC2" font-size="11" text-anchor="end">سجل الفحص</text>
 </svg>
+<!-- REAL SCREENSHOT SLOT: replace the SVG above with <img src="screenshot-device-check.png" alt="فحص الجهاز"> and remove the illustrative caption only after Amgad sends the real screenshot. -->
 <figcaption><span class="cap">فحص الجهاز</span>صورة توضيحية — هتتبدل بلقطة حقيقية</figcaption>
 </figure>
 </div></section>
 <section id="activation"><h2>التفعيل <span>والاشتراك</span></h2><div class="req"><ul>
 <li>النسخة التجريبية يومين وكل المزايا شغالة فيها، وبعد انتهائها البرنامج بيقف على صفحة «التفعيل والاشتراك» لحد ما تفعّل.</li>
-<li>للتفعيل: خد كود الاشتراك من البائع، وافتح صفحة «التفعيل والاشتراك» في البرنامج.</li>
+<li>للتفعيل: كلّم البائع على واتساب <a href="https://wa.me/201225025058?text=%D8%A3%D9%87%D9%84%D9%8B%D8%A7%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D9%81%D8%B9%D9%91%D9%84%20Mego%20Suite" target="_blank" rel="noopener" dir="ltr" style="color:#63E9A0;font-weight:800">01225025058</a> وخد كود الاشتراك، وبعدين افتح صفحة «التفعيل والاشتراك» في البرنامج.</li>
 <li>الصق الكود ودوس «تفعيل» وانت متصل بالإنترنت — الكود بيتربط بأول كمبيوتر يتفعّل عليه، ومش محتاج تبعت بصمة جهاز ولا تعمل حساب.</li>
 <li>هيظهرلك تأكيد «مرخّص» وتاريخ انتهاء الاشتراك، والبرنامج بينبهك قبل الانتهاء بـ3 أيام.</li>
 </ul></div></section>
@@ -141,15 +145,60 @@ footer{text-align:center;color:#91ABC2;border-top:1px solid #164E79;margin-top:5
 <li>دوس «المحتويات…» لو عايز تفلش أجزاء معينة بس، وراجع بوابات الأمان قبل بدء التفليش.</li>
 <li>HOME_CSC يحافظ على البيانات، وCSC العادي قد يمسحها.</li>
 </ul></div></section>
-<section id="support"><h2>الدعم <span>الفني</span></h2><div class="req"><p>وسيلة التواصل للدعم هتتضاف هنا قريبًا. لحد ما تتفعل، ابعت للبائع لقطة الشاشة ورقم إصدار البرنامج واسم موديل الجهاز.</p></div></section>
+<section id="faq"><h2>أسئلة <span>شائعة</span></h2><div class="faq">
+<details><summary>التجربة قد إيه؟</summary><p>النسخة التجريبية يومين وكل المزايا شغالة فيها. بعد انتهائها البرنامج بيقف على صفحة «التفعيل والاشتراك» لحد ما تفعّل بكود اشتراك.</p></details>
+<details><summary>أفعّل إزاي؟</summary><p>كلّم البائع على واتساب <a href="https://wa.me/201225025058?text=%D8%A3%D9%87%D9%84%D9%8B%D8%A7%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D9%81%D8%B9%D9%91%D9%84%20Mego%20Suite" target="_blank" rel="noopener" dir="ltr" style="color:#63E9A0;font-weight:800">01225025058</a> وخد كود الاشتراك، والصقه في صفحة «التفعيل والاشتراك» وانت متصل بالإنترنت. الكود بيتربط بأول كمبيوتر يتفعّل عليه، ومش محتاج حساب ولا بصمة جهاز.</p></details>
+<details><summary>التعريفات جوه البرنامج؟</summary><p>أيوه، حزمة تعريفات USB مضمنة في البرنامج. ثبّتها من صفحة «تعريفات USB» قبل توصيل الجهاز، وشغّل البرنامج كمسؤول لو ويندوز طلب صلاحيات للتثبيت.</p></details>
+<details><summary>التفليش بيحافظ على البيانات؟</summary><p>حسب ملف CSC: ‏HOME_CSC بيحافظ على البيانات، وCSC العادي قد يمسحها. راجع بوابات الأمان وملخص الخطة في البرنامج قبل بدء التفليش، وسيب خانة PIT فاضية في التفليش العادي.</p></details>
+<details><summary>حالة FRP/KG بتظهر؟</summary><p>البرنامج بيعرض حالة FRP/KG قراءة فقط لما الجهاز يرجّعها، عشان تعرف حالة الجهاز قبل الشغل.</p></details>
+</div></section>
+<section id="support"><h2>الدعم <span>الفني</span></h2><div class="req"><p>للدعم والتفعيل كلّمنا على واتساب <a href="https://wa.me/201225025058?text=%D8%A3%D9%87%D9%84%D9%8B%D8%A7%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%AF%D8%B9%D9%85%20Mego%20Suite" target="_blank" rel="noopener" dir="ltr" style="color:#63E9A0;font-weight:800">01225025058</a>، وابعت لقطة الشاشة ورقم إصدار البرنامج واسم موديل الجهاز عشان نساعدك أسرع.</p></div></section>
 <section><h2>متطلبات <span>التشغيل</span></h2><div class="req"><ul>
 <li>ويندوز 10 أو 11 — 64 بت</li><li>رام 4 جيجا أو أكتر</li><li>مساحة فاضية 1 جيجا على الأقل</li><li>كابل USB سليم</li></ul></div>
 <div class="warn">المثبت غير موقّع رقميًا حاليًا، فممكن يظهر تحذير SmartScreen عند أول تشغيل.</div></section>
-<footer>Mego Suite © 2026 — الإصدار 2.9.40<br>معمول لمحلات صيانة الموبايلات، وبيتطور بملاحظات الشغل الحقيقي.</footer>
+<footer>Mego Suite © 2026 — الإصدار 2.9.49<br>معمول لمحلات صيانة الموبايلات، وبيتطور بملاحظات الشغل الحقيقي.</footer>
 </div><!-- cloudflare-auto-deploy -->
 <script>
 (function(){var el=document.getElementById('dlcount');if(!el)return;
-fetch('https://mego-licenses.amgadelmalt.workers.dev/api/downloads').then(function(r){return r.json()}).then(function(d){if(d&&d.count>0)el.textContent='اتحمّل '+d.count+' مرة';}).catch(function(){});
+fetch('https://mego-licenses.amgadelmalt.workers.dev/api/downloads').then(function(r){return r.json()}).then(function(d){if(d&&d.count>0){var n=Number(d.count).toLocaleString('ar-EG');el.innerHTML='<span>⬇ اتحمّل <b>'+n+'</b> مرة</span>';}}).catch(function(){});
+})();
+</script>
+<script>
+(function(){
+var btn=document.getElementById('downloadBtn');if(!btn||!window.fetch||!window.ReadableStream)return;
+var bar=btn.querySelector('.dlbar'),label=btn.querySelector('.dllabel'),busy=false;
+function mb(n){return (n/1048576).toFixed(1)}
+btn.addEventListener('click',function handler(e){
+ if(busy){e.preventDefault();return}
+ e.preventDefault();busy=true;btn.classList.add('downloading');
+ var original=label.textContent;label.textContent='جاري التحميل… 0%';
+ fetch('/download',{headers:{'Accept':'application/octet-stream'}}).then(function(res){
+  if(!res.ok||!res.body)throw new Error('download failed');
+  var total=parseInt(res.headers.get('content-length')||'0',10);
+  var disp=res.headers.get('content-disposition')||'';
+  var m=disp.match(/filename="?([^";]+)"?/);var name=m?m[1]:'MegoSuite-Setup-2.9.49.exe';
+  var reader=res.body.getReader(),chunks=[],received=0;
+  function pump(){return reader.read().then(function(r){
+   if(r.done)return;
+   chunks.push(r.value);received+=r.value.length;
+   if(total>0){var pct=Math.min(100,Math.round(received*100/total));bar.style.width=pct+'%';label.textContent='جاري التحميل… '+pct+'% — '+mb(received)+' / '+mb(total)+' MB';}
+   else{label.textContent='جاري التحميل… '+mb(received)+' MB';}
+   return pump();
+  })}
+  return pump().then(function(){
+   var blob=new Blob(chunks,{type:'application/octet-stream'});
+   var url=URL.createObjectURL(blob);var a=document.createElement('a');
+   a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();
+   setTimeout(function(){URL.revokeObjectURL(url)},4000);
+   bar.style.width='100%';label.textContent='اكتمل التحميل ✓';
+  });
+ }).catch(function(){
+  label.textContent='تعذر التحميل داخل الصفحة — دوس تاني للتحميل المباشر';
+  btn.classList.remove('downloading');busy=false;
+  // Next click uses the plain /download link (browser download, resume supported).
+  btn.removeEventListener('click',handler);
+ }).finally(function(){setTimeout(function(){if(label.textContent.indexOf('اكتمل')===0){label.textContent=original;bar.style.width='0';btn.classList.remove('downloading');busy=false;}},6000)});
+});
 })();
 </script>
 </body></html>
